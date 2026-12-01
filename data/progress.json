@@ -2063,13 +2063,17 @@
     "easy": {
      "min": "14",
      "done": true
+    },
+    "hiknees": {
+     "reps": 2,
+     "done": true
     }
    },
    "done": {},
    "pre": {},
    "walk": {},
    "notes": {},
-   "u": 1796164940615
+   "u": 1796166081834
   }
  },
  "plan": {
