@@ -2241,14 +2241,19 @@
      }
     ]
    },
-   "runs": {},
+   "runs": {
+    "suitcase": {
+     "reps": 1,
+     "done": true
+    }
+   },
    "done": {
     "warmB": true
    },
    "pre": {},
    "walk": {},
    "notes": {},
-   "u": 1796251896820
+   "u": 1796252070553
   }
  },
  "plan": {
