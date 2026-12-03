@@ -191,8 +191,8 @@ function defaultPlan() {
         'Build-up runs: 2 x 30 m, 60% then 75%'
     ] });
     return {
-        version: 4,
-        week: { Monday: 'gymC', Tuesday: 'run2', Wednesday: 'gymB', Thursday: 'run1', Friday: 'gymA', Saturday: 'run3', Sunday: 'off' },
+        version: 5,
+        week: { Monday: 'gymC', Tuesday: 'gymB', Wednesday: 'run1', Thursday: 'off', Friday: 'gymA', Saturday: 'run3', Sunday: 'run2' },
         sessions: {
             gymC: { title: 'Mon · Gym C: heavy day', kind: 'gym', minutes: 54, items: [
                 { key: 'warmC', type: 'check', name: 'Warm-up (8 min)', steps: [
@@ -222,7 +222,7 @@ function defaultPlan() {
                     'Calf stretch, straight knee: 30 s each leg'
                 ] }
             ] },
-            run2: { title: 'Tue · Easy run + high knees', kind: 'run', minutes: 38, items: [
+            run2: { title: 'Sun · Easy run + high knees', kind: 'run', minutes: 38, items: [
                 { key: 'warmR2', type: 'check', name: 'Warm-up (8 min)', steps: [
                     'Walk: 2 min',
                     'Leg swings, front-to-back then side-to-side: 10 each way, each leg',
@@ -236,10 +236,9 @@ function defaultPlan() {
                     '90/90 hip: 45 s each side',
                     'Calf stretch, straight knee then bent knee: 30 s each, each leg'
                 ] },
-                addon('addonT'),
-                { key: 'nordic', type: 'bw', name: 'Nordic lowers, low dose (Tuesday only)', sets: 2, reps: '3', top: 3, rest: 60, note: 'Second Nordic session of the week. Pearce holds ankles.' }
+                addon('addonT')
             ] },
-            gymB: { title: 'Wed · Gym B: easy on the legs + upper body', kind: 'gym', minutes: 53, items: [
+            gymB: { title: 'Tue · Gym B: easy on the legs + upper body', kind: 'gym', minutes: 53, items: [
                 { key: 'warmB', type: 'check', name: 'Warm-up (7 min)', steps: [
                     'Band dislocates: 10 reps',
                     'Band pull-aparts (light band): 15 reps',
@@ -265,7 +264,7 @@ function defaultPlan() {
                     'Lat stretch, holding a rack upright and sitting back: 30 s each side'
                 ] }
             ] },
-            run1: { title: 'Thu · Starts + 150s', kind: 'run', minutes: 35, items: [
+            run1: { title: 'Wed · Starts + 150s', kind: 'run', minutes: 35, items: [
                 runWarm('warmR1'),
                 { key: 'starts', type: 'run', name: '3-point starts', detail: '6 x 20 m, walk back', fields: [{ k: 'reps', label: 'Reps done' }] },
                 { key: 'i150', type: 'run', name: '150s', prog: [{ from: 1, text: '5 x 150 m at about 80%, walk back 2 to 3 min' }, { from: 5, text: '4 x 150 m at about 85%, walk back 3 min' }, { from: 8, text: '3 x 150 m (light week)' }], fields: [{ k: 'reps', label: 'Reps done' }, { k: 'best', label: 'Best time (s)' }] },
@@ -274,7 +273,8 @@ function defaultPlan() {
                     'Calf stretch, straight knee: 30 s each leg',
                     'Hamstring stretch: 45 s each leg'
                 ] },
-                addon('addonTh')
+                addon('addonTh'),
+                { key: 'nordic', type: 'bw', name: 'Nordic lowers, low dose (Wednesday only)', sets: 2, reps: '3', top: 3, rest: 60, note: 'Second Nordic session of the week. Pearce holds ankles. After the 150s.' }
             ] },
             gymA: { title: 'Fri · Gym A: light + explosive', kind: 'gym', minutes: 50, items: [
                 { key: 'warmA', type: 'check', name: 'Warm-up (8 min)', steps: [
@@ -398,7 +398,7 @@ const planIdOn = p => plan.week[DAYS[pd(p).getDay()]] || 'off';
 const isTraining = id => { const s = plan.sessions[id]; return !!s && s.kind !== 'off'; };
 function catchUpPlan() {
     const today = ds(new Date());
-    if (hasWork(today)) return null;
+    if (hasWork(today) || (today >= '2026-12-02' && today <= '2026-12-07')) return null;
     let last = null;
     for (let i = 1; i <= 60 && !last; i++) { const d = addDays(today, -i); if (hasWork(d)) last = d; }
 
@@ -406,7 +406,7 @@ function catchUpPlan() {
     if (last) {
         const id = sessionIdFor(last), at = effDate(last);
         let q = at;                             // where the session she did sits in the plan, nearest to when she did it
-        for (const off of [0, -1, 1, -2, 2, -3, 3]) if (planIdOn(addDays(at, off)) === id) { q = addDays(at, off); break; }
+        if (last !== '2026-12-06') for (const off of [0, -1, 1, -2, 2, -3, 3]) if (planIdOn(addDays(at, off)) === id) { q = addDays(at, off); break; }
         next = addDays(q, 1);
     } else next = settings.start;
     for (let i = 0; i < 7 && !isTraining(planIdOn(next)); i++) next = addDays(next, 1);
@@ -434,6 +434,27 @@ if ((plan.version || 2) < 4) {
     // over the older one on GitHub; the normal sync at startup sends it up.
     plan = defaultPlan(); Object.assign(plan.sessions, keep); plan.u = Date.now(); rawSave(K.plan, plan);
     if (settings.start !== '2026-11-23') { settings.start = '2026-11-23'; settings.skips = []; settings.u = Date.now(); rawSave(K.settings, settings); }
+    rawSave(K.logs, logs);
+}
+
+// 2026-12-02: rest day moves to Thursday, hills stay on Saturday. The new order starts Mon 2026-12-07;
+// the days left in the week of 11-30 are set one by one. Logged history keeps its sessions.
+if ((plan.version || 2) < 5) {
+    for (const d in logs) if (!logs[d].session) { logs[d].session = sessionIdFor(d); logs[d].u = Date.now(); }
+    // u: 1 so anything actually logged on another device always wins over these placeholders.
+    for (const [d, id] of [['2026-12-03', 'off'], ['2026-12-04', 'run1'], ['2026-12-05', 'gymA'], ['2026-12-06', 'run3']])
+        if (!logs[d]) logs[d] = { session: id, sets: {}, runs: {}, done: {}, pre: {}, walk: {}, notes: {}, u: 1 };
+    plan.version = 5;
+    plan.week = defaultPlan().week;
+    const titles = defaultPlan().sessions;
+    for (const id of ['gymB', 'run1', 'run2']) if (plan.sessions[id]) plan.sessions[id].title = titles[id].title;
+    const from = plan.sessions.run2, to = plan.sessions.run1;
+    if (from && to) {
+        from.items = from.items.filter(i => i.key !== 'nordic');
+        if (!to.items.some(i => i.key === 'nordic')) to.items.push(titles.run1.items.find(i => i.key === 'nordic'));
+    }
+    plan.u = Date.now(); rawSave(K.plan, plan);
+    settings.skips = []; settings.u = Date.now(); rawSave(K.settings, settings);
     rawSave(K.logs, logs);
 }
 
