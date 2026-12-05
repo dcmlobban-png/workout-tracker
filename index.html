@@ -191,7 +191,7 @@ function defaultPlan() {
         'Build-up runs: 2 x 30 m, 60% then 75%'
     ] });
     return {
-        version: 6,
+        version: 7,
         week: { Monday: 'run2', Tuesday: 'gymC', Wednesday: 'off', Thursday: 'run1', Friday: 'gymA', Saturday: 'run3', Sunday: 'gymB' },
         sessions: {
             gymC: { title: 'Tue · Gym C: heavy day', kind: 'gym', minutes: 54, items: [
@@ -406,7 +406,7 @@ function catchUpPlan() {
     if (last) {
         const id = sessionIdFor(last), at = effDate(last);
         let q = at;                             // where the session she did sits in the plan, nearest to when she did it
-        if (last !== '2026-12-06') for (const off of [0, -1, 1, -2, 2, -3, 3]) if (planIdOn(addDays(at, off)) === id) { q = addDays(at, off); break; }
+        for (const off of [0, -1, 1, -2, 2, -3, 3]) if (planIdOn(addDays(at, off)) === id) { q = addDays(at, off); break; }
         next = addDays(q, 1);
     } else next = settings.start;
     for (let i = 0; i < 7 && !isTraining(planIdOn(next)); i++) next = addDays(next, 1);
@@ -456,6 +456,20 @@ if ((plan.version || 2) < 6) {
     }
     plan.u = Date.now(); rawSave(K.plan, plan);
     settings.skips = []; settings.u = Date.now(); rawSave(K.settings, settings);
+    rawSave(K.logs, logs);
+}
+
+// 2026-12-04: she wants the new order from this weekend, not from 12-07. The days set by hand for
+// 12-04 to 12-06 are let go so they follow the weekly plan. 12-03 stays off (she rested).
+if ((plan.version || 2) < 7) {
+    for (const d of ['2026-12-04', '2026-12-05', '2026-12-06']) {
+        const l = logs[d];
+        if (!l || hasWork(d)) continue;
+        delete l.session;
+        // 2 beats the untouched placeholder (1) on another device and loses to anything really logged.
+        l.u = (l.u || 0) <= 2 ? 2 : Date.now();
+    }
+    plan.version = 7; plan.u = Date.now(); rawSave(K.plan, plan);
     rawSave(K.logs, logs);
 }
 
