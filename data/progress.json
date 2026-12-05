@@ -2290,22 +2290,62 @@
    "notes": {},
    "u": 1796269130301,
    "stretch": true
+  },
+  "2026-12-03": {
+   "session": "off",
+   "sets": {},
+   "runs": {},
+   "done": {},
+   "pre": {},
+   "walk": {},
+   "notes": {},
+   "u": 1
+  },
+  "2026-12-04": {
+   "session": "run1",
+   "sets": {},
+   "runs": {},
+   "done": {},
+   "pre": {},
+   "walk": {},
+   "notes": {},
+   "u": 1
+  },
+  "2026-12-05": {
+   "session": "gymA",
+   "sets": {},
+   "runs": {},
+   "done": {},
+   "pre": {},
+   "walk": {},
+   "notes": {},
+   "u": 1
+  },
+  "2026-12-06": {
+   "session": "run3",
+   "sets": {},
+   "runs": {},
+   "done": {},
+   "pre": {},
+   "walk": {},
+   "notes": {},
+   "u": 1
   }
  },
  "plan": {
-  "version": 4,
+  "version": 6,
   "week": {
-   "Monday": "gymC",
-   "Tuesday": "run2",
-   "Wednesday": "gymB",
+   "Monday": "run2",
+   "Tuesday": "gymC",
+   "Wednesday": "off",
    "Thursday": "run1",
    "Friday": "gymA",
    "Saturday": "run3",
-   "Sunday": "off"
+   "Sunday": "gymB"
   },
   "sessions": {
    "gymC": {
-    "title": "Mon · Gym C: heavy day",
+    "title": "Tue · Gym C: heavy day",
     "kind": "gym",
     "minutes": 54,
     "items": [
@@ -2464,7 +2504,7 @@
     ]
    },
    "run2": {
-    "title": "Tue · Easy run + high knees",
+    "title": "Mon · Easy run + high knees",
     "kind": "run",
     "minutes": 38,
     "items": [
@@ -2543,21 +2583,11 @@
        "Half-kneeling Pallof press: 2 x 10 each side",
        "Single-leg glute bridge, pelvis level: 2 x 6 each side"
       ]
-     },
-     {
-      "key": "nordic",
-      "type": "bw",
-      "name": "Nordic lowers, low dose (Tuesday only)",
-      "sets": 2,
-      "reps": "3",
-      "top": 3,
-      "rest": 60,
-      "note": "Second Nordic session of the week. Pearce holds ankles."
      }
     ]
    },
    "gymB": {
-    "title": "Wed · Gym B: easy on the legs + upper body",
+    "title": "Sun · Gym B: easy on the legs + upper body",
     "kind": "gym",
     "minutes": 53,
     "items": [
@@ -2800,6 +2830,16 @@
        "Half-kneeling Pallof press: 2 x 10 each side",
        "Single-leg glute bridge, pelvis level: 2 x 6 each side"
       ]
+     },
+     {
+      "key": "nordic",
+      "type": "bw",
+      "name": "Nordic lowers, low dose (Thursday only)",
+      "sets": 2,
+      "reps": "3",
+      "top": 3,
+      "rest": 60,
+      "note": "Second Nordic session of the week. Pearce holds ankles. After the 150s."
      }
     ]
    },
@@ -3667,11 +3707,11 @@
     "sec": 45
    }
   ],
-  "u": 1795042049113
+  "u": 1796429356403
  },
  "settings": {
   "start": "2026-11-23",
   "skips": [],
-  "u": 1795121585430
+  "u": 1796429356404
  }
 }
