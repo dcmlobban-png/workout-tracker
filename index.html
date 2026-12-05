@@ -459,6 +459,10 @@ if ((plan.version || 2) < 6) {
     rawSave(K.logs, logs);
 }
 
+// Saved titles start with the usual weekday ("Fri · Gym A"). On screen that prefix is dropped, and a
+// day's heading uses the real weekday of the date, so a moved session never looks like the wrong day.
+const bare = t => String(t ?? '').replace(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) · /, '');
+
 function blockWeek(d) {
     const days = Math.round((pd(effDate(d)) - pd(settings.start)) / 864e5);
     if (days < 0) return null;
@@ -534,16 +538,16 @@ function viewToday() {
     if (bw && week === 8) h += `<div class="card banner">Deload week: one set fewer on everything, same weights. Then retest: single-leg hip thrust, knee hold, side plank, timed 150.</div>`;
 
     const missed = cur === ds(new Date()) ? catchUpPlan() : null;
-    if (missed) h += `<div class="card banner">${missed.last ? `Your last logged workout was <b>${esc(missed.lastTitle)}</b> on ${nice(missed.last)}.` : 'Nothing is logged yet in this block.'}
-        Next in the plan is <b>${esc(missed.title)}</b>. Catch up makes that today's workout, and everything after it follows in order.
+    if (missed) h += `<div class="card banner">${missed.last ? `Your last logged workout was <b>${esc(bare(missed.lastTitle))}</b> on ${nice(missed.last)}.` : 'Nothing is logged yet in this block.'}
+        Next in the plan is <b>${esc(bare(missed.title))}</b>. Catch up makes that today's workout, and everything after it follows in order.
         <button class="primary" style="width:100%;margin-top:0.625rem" data-act="catchup">Catch up</button></div>`;
 
     const skipped = isSkipped(cur) && !(log.session && hasWork(cur));
-    h += `<div class="card"><h2>${skipped ? 'Skipped day' : esc(ses.title)}</h2>
+    h += `<div class="card"><h2>${DAYS[pd(cur).getDay()]} · ${skipped ? 'Skipped day' : esc(bare(ses.title))}</h2>
         <div class="muted">${skipped ? 'The plan moved forward a day from here. Walk only.' : ses.kind === 'off' ? 'Walk only today.' : 'About ' + esc(ses.minutes) + ' min'}</div>
         ${skipped ? `<button class="ghost" style="width:100%;margin-top:0.75rem" data-act="unskip" data-v="${cur}">Undo: put the plan back</button>` : ''}
         <label class="lab" style="margin-top:0.75rem">Doing a different session today? (one-off swap, doesn't move the rest of the plan)</label>
-        <select data-act="session">${Object.keys(plan.sessions).filter(k => plan.sessions[k].kind !== 'archive' || k === sid).map(k => `<option value="${esc(k)}" ${k === sid ? 'selected' : ''}>${esc(plan.sessions[k].title)}</option>`).join('')}</select>
+        <select data-act="session">${Object.keys(plan.sessions).filter(k => plan.sessions[k].kind !== 'archive' || k === sid).map(k => `<option value="${esc(k)}" ${k === sid ? 'selected' : ''}>${esc(bare(plan.sessions[k].title))}</option>`).join('')}</select>
         ${!skipped && ses.kind !== 'off' && !hasWork(cur) ? `<button class="ghost" style="width:100%;margin-top:0.625rem" data-act="skip" data-v="${cur}">Skip this day and shift the plan forward</button>` : ''}</div>`;
 
     for (const item of ses.items) h += viewItem(item, log, week);
@@ -677,7 +681,7 @@ function viewHistory() {
         if (l.walk && (l.walk.done || l.walk.min)) bits.push('walk' + (l.walk.min ? ' ' + esc(l.walk.min) + ' min' : ''));
         if (l.stretch) bits.push('stretch');
         const c = contactsOn(d); if (c) bits.push(c + ' contacts');
-        h += `<div class="hist"><div class="row"><div class="grow"><b>${nice(d)}</b> · ${esc(ses.title)}</div><button class="tiny ghost" data-act="goto" data-v="${d}">Open</button></div>
+        h += `<div class="hist"><div class="row"><div class="grow"><b>${nice(d)}</b> · ${esc(bare(ses.title))}</div><button class="tiny ghost" data-act="goto" data-v="${d}">Open</button></div>
             <div class="muted">${bits.join(' · ') || 'opened, nothing logged'}</div>
             ${l.notes && l.notes.high ? `<div class="small">High: ${esc(l.notes.high)}</div>` : ''}${l.notes && l.notes.low ? `<div class="small">Low: ${esc(l.notes.low)}</div>` : ''}</div>`;
     }
@@ -690,7 +694,7 @@ function viewPlan() {
         ${skips().length ? `<hr><div class="row"><div class="grow small">Plan shifted forward ${skips().length} day${skips().length === 1 ? '' : 's'}: ${skips().map(nice).join(', ')}</div><button class="tiny ghost" data-act="skips-clear">Clear</button></div>` : ''}</div>`;
     h += `<div class="card"><h3>Which session on which day</h3>`;
     for (const d of DAYS.slice(1).concat(DAYS[0]))
-        h += `<div class="row" style="margin-top:0.375rem"><div style="width:6rem" class="small">${d}</div><select data-act="weekmap" data-v="${d}">${Object.keys(plan.sessions).filter(k => plan.sessions[k].kind !== 'archive').map(k => `<option value="${esc(k)}" ${plan.week[d] === k ? 'selected' : ''}>${esc(plan.sessions[k].title)}</option>`).join('')}</select></div>`;
+        h += `<div class="row" style="margin-top:0.375rem"><div style="width:6rem" class="small">${d}</div><select data-act="weekmap" data-v="${d}">${Object.keys(plan.sessions).filter(k => plan.sessions[k].kind !== 'archive').map(k => `<option value="${esc(k)}" ${plan.week[d] === k ? 'selected' : ''}>${esc(bare(plan.sessions[k].title))}</option>`).join('')}</select></div>`;
     h += `</div>`;
     for (const sid in plan.sessions) {
         const s = plan.sessions[sid]; if (s.kind === 'off' || s.kind === 'archive') continue;
