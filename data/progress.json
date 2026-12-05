@@ -2302,38 +2302,35 @@
    "u": 1
   },
   "2026-12-04": {
-   "session": "run1",
    "sets": {},
    "runs": {},
    "done": {},
    "pre": {},
    "walk": {},
    "notes": {},
-   "u": 1
+   "u": 2
   },
   "2026-12-05": {
-   "session": "gymA",
    "sets": {},
    "runs": {},
    "done": {},
    "pre": {},
    "walk": {},
    "notes": {},
-   "u": 1
+   "u": 2
   },
   "2026-12-06": {
-   "session": "run3",
    "sets": {},
    "runs": {},
    "done": {},
    "pre": {},
    "walk": {},
    "notes": {},
-   "u": 1
+   "u": 2
   }
  },
  "plan": {
-  "version": 6,
+  "version": 7,
   "week": {
    "Monday": "run2",
    "Tuesday": "gymC",
@@ -3707,7 +3704,7 @@
     "sec": 45
    }
   ],
-  "u": 1796429356403
+  "u": 1796429569257
  },
  "settings": {
   "start": "2026-11-23",
