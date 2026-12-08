@@ -2627,7 +2627,20 @@
   },
   "2026-12-08": {
    "session": "gymC",
-   "sets": {},
+   "sets": {
+    "broad": [
+     {
+      "done": true,
+      "c": 3
+     }
+    ],
+    "latbound": [
+     {
+      "done": true,
+      "c": 6
+     }
+    ]
+   },
    "runs": {},
    "done": {
     "warmC": true
@@ -2635,7 +2648,7 @@
    "pre": {},
    "walk": {},
    "notes": {},
-   "u": 1796731011436
+   "u": 1796731076753
   }
  },
  "plan": {
