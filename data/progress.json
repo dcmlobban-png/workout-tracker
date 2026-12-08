@@ -2608,6 +2608,22 @@
    "walk": {},
    "notes": {},
    "u": 1796583164208
+  },
+  "2026-12-07": {
+   "session": "run2",
+   "sets": {},
+   "runs": {
+    "easy": {
+     "done": true
+    }
+   },
+   "done": {
+    "warmR2": true
+   },
+   "pre": {},
+   "walk": {},
+   "notes": {},
+   "u": 1796703688595
   }
  },
  "plan": {
