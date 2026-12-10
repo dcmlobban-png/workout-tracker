@@ -2772,14 +2772,19 @@
   "2026-12-10": {
    "session": "run1",
    "sets": {},
-   "runs": {},
+   "runs": {
+    "i150": {
+     "done": true,
+     "reps": 5
+    }
+   },
    "done": {
     "warmR1": true
    },
    "pre": {},
    "walk": {},
    "notes": {},
-   "u": 1796941444790
+   "u": 1796941453373
   }
  },
  "plan": {
