@@ -2945,14 +2945,18 @@
   "2026-12-12": {
    "session": "run3",
    "sets": {},
-   "runs": {},
+   "runs": {
+    "hills": {
+     "reps": 2
+    }
+   },
    "done": {
     "warmR3": true
    },
    "pre": {},
    "walk": {},
    "notes": {},
-   "u": 1797097069985
+   "u": 1797098169394
   }
  },
  "plan": {
