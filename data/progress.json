@@ -2959,6 +2959,27 @@
     "low": "hurt muscle under right shoulder blade"
    },
    "u": 1797098194251
+  },
+  "2026-12-17": {
+   "session": "run1",
+   "sets": {},
+   "runs": {
+    "starts": {
+     "reps": "",
+     "done": false
+    },
+    "i150": {
+     "reps": 2,
+     "done": true
+    }
+   },
+   "done": {
+    "warmR1": true
+   },
+   "pre": {},
+   "walk": {},
+   "notes": {},
+   "u": 1797552306520
   }
  },
  "plan": {
