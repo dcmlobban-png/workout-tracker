@@ -3136,14 +3136,19 @@
      }
     ]
    },
-   "runs": {},
+   "runs": {
+    "suitcase": {
+     "done": true,
+     "reps": 2
+    }
+   },
    "done": {
     "warmB": true
    },
    "pre": {},
    "walk": {},
    "notes": {},
-   "u": 1797792891259
+   "u": 1797793437164
   }
  },
  "plan": {
