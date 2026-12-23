@@ -3173,6 +3173,22 @@
    "notes": {},
    "u": 1797829973258,
    "stretch": true
+  },
+  "2026-12-21": {
+   "session": "run2",
+   "sets": {},
+   "runs": {
+    "easy": {
+     "done": true
+    }
+   },
+   "done": {
+    "warmR2": true
+   },
+   "pre": {},
+   "walk": {},
+   "notes": {},
+   "u": 1798008292045
   }
  },
  "plan": {
